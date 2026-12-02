@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantinho Católico — versão local com salvamento</title>
+  <meta name="description" content="Um cantinho acolhedor para conhecer histórias da fé católica, ensinamentos de Jesus e leituras para começar.">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cantinho Católico — histórias, fé e leituras">
+  <meta property="og:description" content="Histórias da fé, ensinamentos de Jesus e livros para descobrir com calma.">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  
+  
+  <meta name="theme-color" content="#fff8e9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cantinho Católico">
+  
+  <style>
+    :root{--cream:#fff8e9;--paper:#fffdf6;--ink:#453b43;--muted:#786c71;--pink:#f5b8bd;--peach:#f6c49f;--yellow:#f7edcf;--mint:#b8d6bd;--blue:#b6d4df;--lilac:#d4c5e5;--line:#eadfcf;--shadow:2px 3px 0 #eee7dc}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background-color:var(--cream);background-image:radial-gradient(#e9dac4 .8px,transparent .8px);background-size:18px 18px;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif;font-size:16px;line-height:1.6}
+    a{color:#80515b;text-underline-offset:3px}a:hover{color:#a54f62}.page{width:min(940px,calc(100% - 32px));margin:0 auto;position:relative;padding-bottom:48px}
+    header{padding:40px 0 24px;display:flex;justify-content:space-between;align-items:center;gap:18px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#9b7773}h1{font-size:clamp(38px,8vw,62px);line-height:.99;letter-spacing:-2px;margin:10px 0 13px}h1 span{color:#bc777f}.intro{font-size:17px;color:var(--muted);max-width:590px;margin:0}.seal{width:100px;height:100px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);display:grid;place-content:center;text-align:center;line-height:1.15;font-weight:900;transform:rotate(4deg);box-shadow:2px 3px 0 #b9aaa0;flex:none}
+    .notice{background:#fff3d8;border:1.5px dashed #ae8c55;padding:12px 15px;border-radius:13px;font-size:14px;margin:16px 0 22px}.notice strong{color:#6d5330}
+    .tabs{position:relative}.tabs > input{position:absolute;opacity:0;pointer-events:none}.tabbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px;padding:0 2px 8px}.tabbar label{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:9px 16px;border:1.5px solid #786c71;border-radius:999px;background:var(--paper);box-shadow:1px 2px 0 #d9cfc5;font-weight:800;cursor:pointer}.tabbar label:hover{transform:translateY(-1px)}#tab-prayer:checked~.tabbar label[for=tab-prayer]{background:var(--lilac)}#tab-saints:checked~.tabbar label[for=tab-saints]{background:var(--mint)}#tab-home:checked~.tabbar label[for=tab-home]{background:var(--blue)}#tab-authors:checked~.tabbar label[for=tab-authors]{background:var(--peach)}#tab-stories:checked~.tabbar label[for=tab-stories]{background:var(--pink)}#tab-teachings:checked~.tabbar label[for=tab-teachings]{background:var(--mint)}#tab-books:checked~.tabbar label[for=tab-books]{background:var(--lilac)}#tab-library:checked~.tabbar label[for=tab-library]{background:var(--yellow)}.tabs input:focus-visible~.tabbar label[for=tab-prayer],.tabs input:focus-visible~.tabbar label[for=tab-saints],.tabs input:focus-visible~.tabbar label[for=tab-home],.tabs input:focus-visible~.tabbar label[for=tab-authors],.tabs input:focus-visible~.tabbar label[for=tab-stories],.tabs input:focus-visible~.tabbar label[for=tab-teachings],.tabs input:focus-visible~.tabbar label[for=tab-books],.tabs input:focus-visible~.tabbar label[for=tab-library]{outline:3px solid #80515b;outline-offset:3px}
+    .panel{display:none}.panel-inner{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow)}#tab-prayer:checked~.panels #prayer-panel,#tab-saints:checked~.panels #saints-panel,#tab-home:checked~.panels #home-panel,#tab-authors:checked~.panels #authors-panel,#tab-stories:checked~.panels #stories-panel,#tab-teachings:checked~.panels #teachings-panel,#tab-books:checked~.panels #books-panel,#tab-library:checked~.panels #library-panel{display:block}.panel h2{font-size:28px;line-height:1.15;margin:0 0 7px}.panel-lead{margin:0 0 22px;color:var(--muted)}h3{font-size:19px;line-height:1.25;margin:0 0 7px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{border:1.5px solid var(--ink);border-radius:15px;padding:17px;background:#fff9ef}.card:nth-child(4n+2){background:#f6fbf6}.card:nth-child(4n+3){background:#f6f3fb}.card:nth-child(4n+4){background:#fff5f3}.reference{display:inline-block;margin:3px 0 8px;padding:3px 8px;border-radius:999px;background:var(--yellow);font-size:12px;font-weight:800}.card p{margin:0;color:#675c62;font-size:14px}.section-title{margin:27px 0 12px!important;border-bottom:1px dashed var(--line);padding-bottom:7px}.note{border-left:4px solid var(--blue);padding:10px 13px;background:#f1f8fa;border-radius:0 10px 10px 0;margin:18px 0 0;color:#5e5960;font-size:14px}.teach-list{display:grid;gap:12px}.teach{padding:15px 17px;border-radius:14px;border:1.5px solid var(--ink);background:#f7fbf4}.teach:nth-child(even){background:#fff7ec}.teach p{margin:0;color:#675c62;font-size:14px}.teach .reference{margin-bottom:6px}.book{display:grid;grid-template-columns:58px 1fr;gap:13px;align-items:start}.book-icon{width:54px;height:64px;border:2px solid var(--ink);border-radius:7px 11px 11px 7px;background:var(--peach);display:grid;place-content:center;font-size:25px;box-shadow:3px 3px 0 #e8dcc9}.book:nth-child(2) .book-icon{background:var(--yellow)}.book:nth-child(3) .book-icon{background:var(--mint)}.book:nth-child(4) .book-icon{background:var(--lilac)}.book:nth-child(5) .book-icon{background:var(--blue)}.book:nth-child(6) .book-icon{background:var(--pink)}.difficulty{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;color:#8b6f70}.footer{margin:24px 0 0;text-align:center;color:#85777c;font-size:12px}.library-form{display:grid;gap:12px;padding:16px;border:1.5px dashed #b7a99a;border-radius:15px;background:#fff9ef;margin:18px 0 22px}.library-form label{font-size:13px;font-weight:900;display:block;margin-bottom:5px}.library-form input,.library-form select,.library-form textarea{width:100%;min-height:46px;border:1.5px solid #b7a99a;border-radius:10px;padding:10px 12px;background:white;color:var(--ink);font:inherit}.library-form textarea{min-height:90px;resize:vertical}.library-form button{min-height:46px;border:2px solid var(--ink);border-radius:11px;background:var(--mint);font-weight:900;color:var(--ink);padding:8px 14px}.library-item{position:relative}.library-item button{margin-top:12px;min-height:42px;border:1.5px solid var(--ink);border-radius:9px;background:#fff0ee;padding:7px 11px;font-weight:800;color:var(--ink)}.library-empty{padding:18px;border:1.5px dashed #c8b9a7;border-radius:13px;color:var(--muted);text-align:center}.home-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.home-link{display:block;text-align:left;border:1.5px solid #b7a99a;background:#fffaf2;border-radius:14px;padding:15px;min-height:96px;color:var(--ink);cursor:pointer;font:inherit}.home-link strong{display:block;font-size:17px;margin-bottom:4px}.home-link span{font-size:13px;color:var(--muted)}.home-link:hover{background:#f6fbf6}.home-additions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.todo-form{display:flex;gap:9px;margin:12px 0}.todo-form input{flex:1;min-width:0;min-height:46px;padding:10px 12px;border:1.5px solid #b7a99a;border-radius:10px;background:white;color:var(--ink);font:inherit}.todo-form button,.todo-remove{min-height:44px;border:1.5px solid #9d9083;border-radius:10px;background:#f5f8f1;color:var(--ink);padding:8px 13px;font:inherit;font-weight:800;cursor:pointer}.todo-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}.todo-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e3d9cd;border-radius:11px;background:#fffdf8}.todo-item input{width:20px;height:20px;accent-color:#89a98d;flex:none}.todo-text{flex:1;overflow-wrap:anywhere}.todo-item.done .todo-text{text-decoration:line-through;color:#91868a}.todo-empty{padding:12px;color:var(--muted);border:1px dashed #d1c5b8;border-radius:10px;text-align:center;font-size:14px}.todo-remove{min-height:38px;background:#fff3f1;font-size:13px;padding:5px 9px} @media(max-width:600px){.todo-form{flex-direction:column}.todo-form button{width:100%}.home-additions{grid-template-columns:1fr}}.prayer-form,.saint-form{display:grid;gap:12px;padding:16px;border:1.5px dashed #b7a99a;border-radius:15px;background:#f8f6fb;margin:18px 0 22px}.prayer-form label,.saint-form label{font-size:13px;font-weight:900;display:block;margin-bottom:5px}.prayer-form input,.prayer-form textarea,.saint-form input,.saint-form textarea{width:100%;min-height:46px;border:1.5px solid #b7a99a;border-radius:10px;padding:10px 12px;background:white;color:var(--ink);font:inherit}.prayer-form textarea,.saint-form textarea{min-height:95px;resize:vertical}.prayer-form button,.saint-form button{min-height:46px;border:1.5px solid #8f8180;border-radius:11px;background:#e9e1f3;font-weight:800;color:var(--ink);padding:8px 14px}.prayer-list,.saint-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.prayer-entry,.saint-note-card{background:#fffaf2}.prayer-entry time{display:block;color:var(--muted);font-size:12px;margin-top:10px}.private-note{border-left:4px solid var(--lilac);padding:10px 13px;background:#f6f2fb;border-radius:0 10px 10px 0;margin:18px 0;color:#5e5960;font-size:14px}.quote{background:#fffaf2}.quote blockquote{margin:0 0 10px;font-size:18px;line-height:1.45;color:#584a50}.quote cite{display:block;font-size:13px;font-style:normal;color:#786c71}.quote .reference{margin-top:9px}.quote a{font-size:12px}.author-heading{margin:25px 0 12px;border-bottom:1px dashed var(--line);padding-bottom:7px}.author-label{font-size:11px;letter-spacing:.6px;text-transform:uppercase;font-weight:900;color:#8b6f70}.sticker{position:fixed;z-index:-1;font-size:31px;opacity:.72;pointer-events:none}.s1{left:2%;top:32%;transform:rotate(-14deg)}.s2{right:2%;top:69%;transform:rotate(12deg)}.s3{right:7%;top:19%;transform:rotate(-9deg)}
+    @media(max-width:600px){.page{width:calc(100% - 24px)}header{padding-top:28px}.seal{width:75px;height:75px;font-size:13px}.intro{font-size:16px}.tabbar{display:grid;grid-template-columns:1fr;gap:10px}.tabbar label{width:100%}.cards{grid-template-columns:1fr}.panel h2{font-size:25px}.sticker{font-size:24px;opacity:.4}}
+    .prayer-entry p,.saint-note-card p{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:600px){.prayer-list,.saint-notes{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="sticker s1" aria-hidden="true">🌼</div><div class="sticker s2" aria-hidden="true">📚</div><div class="sticker s3" aria-hidden="true">🕊️</div>
+  <main class="page">
+    <header>
+      <div><div class="eyebrow">✿ um cantinho para aprender e contemplar ✿</div><h1>Cantinho <span>Católico</span></h1><p class="intro">Histórias da Bíblia e da Igreja, ensinamentos para a vida e livros para começar a explorar a fé com calma.</p></div>
+      <div class="seal" aria-hidden="true">fé<br>✿<br>leitura</div>
+    </header>
+    <aside class="notice"><strong>Versão local com salvamento automático.</strong> Suas orações, aprendizados, tarefas e anotações de texto são salvos neste navegador e neste aparelho. Use a área “Dados & backup” para guardar uma cópia e restaurá-la. Nada é enviado para a internet. Anexos de arquivos não entram no backup: selecione-os novamente quando precisar.</aside>
+    <section class="tabs" aria-label="Conteúdo do Cantinho Católico">
+      <input type="radio" name="tab" id="tab-home" checked>
+      <input type="radio" name="tab" id="tab-prayer">
+      <input type="radio" name="tab" id="tab-saints">
+      <input type="radio" name="tab" id="tab-stories">
+      <input type="radio" name="tab" id="tab-teachings">
+      <input type="radio" name="tab" id="tab-books">
+      <input type="radio" name="tab" id="tab-library">
+      <input type="radio" name="tab" id="tab-authors">
+      <nav class="tabbar" aria-label="Abas"><label for="tab-home">🏠 Início</label><label for="tab-stories">📜 Histórias</label><label for="tab-teachings">🕊️ Ensinamentos</label><label for="tab-books">📚 Leituras</label><label for="tab-authors">✒️ Autores & citações</label><label for="tab-library">🗂️ Minha biblioteca</label><label for="tab-prayer">🙏 Minhas orações</label><label for="tab-saints">🌹 Nossa Senhora & santos</label></nav>
+      <div class="panels">
+        <section class="panel" id="prayer-panel" aria-labelledby="tab-prayer">
+          <div class="panel-inner">
+            <h2>Meu diário de oração 🙏</h2>
+            <p class="panel-lead">Um cantinho para registrar o que você rezou, uma intenção, um agradecimento ou uma reflexão do seu momento com Deus. Nesta versão, seus registros ficam salvos localmente neste navegador.</p>
+            <p class="private-note"><strong>Privacidade:</strong> as orações ficam no armazenamento local deste navegador e não são enviadas. Outras pessoas usando este mesmo perfil do navegador podem acessá-las. Exporte um backup para guardá-las em outro lugar.</p>
+            <form class="prayer-form" id="prayer-form">
+              <div><label for="prayer-date">Data (opcional)</label><input type="date" id="prayer-date"></div>
+              <div><label for="prayer-text">O que você rezou ou quer guardar deste momento?</label><textarea id="prayer-text" maxlength="1200" required placeholder="Pode ser uma oração, intenção, agradecimento ou reflexão..."></textarea></div>
+              <button type="submit">＋ Guardar nesta visita</button>
+            </form>
+            <h3 class="section-title">Orações desta visita</h3>
+            <div class="prayer-list" id="prayer-list"><article class="card todo-empty"><h3>Seu espaço de oração</h3><p>Quando registrar uma oração, ela aparecerá aqui enquanto esta página estiver aberta.</p></article></div>
+            <noscript><p class="note">Ative JavaScript para registrar orações durante esta visita.</p></noscript>
+          </div>
+        </section>
+        <section class="panel" id="saints-panel" aria-labelledby="tab-saints">
+          <div class="panel-inner">
+            <h2>Nossa Senhora & os santos 🌹</h2>
+            <p class="panel-lead">Na fé católica, Maria é honrada como Mãe de Jesus; os santos são pessoas que a Igreja reconhece como testemunhas de uma vida unida a Cristo. A veneração dos santos é diferente da adoração, que é devida somente a Deus.</p>
+            <p class="note">A Igreja entende que pedir a intercessão dos santos é pedir que rezem conosco e por nós; toda oração cristã tem Deus como destino. Consulte o Catecismo, §§ 956, 963–970 e 2683–2684.</p>
+            <h3 class="section-title">Um pouco sobre Nossa Senhora</h3>
+            <div class="cards">
+              <article class="card"><h3>Maria nos Evangelhos</h3><span class="reference">Lucas 1–2 · João 2, 1–12 · 19, 25–27</span><p>Maria aparece como mãe de Jesus, acolhe o anúncio do anjo, visita Isabel, guarda os acontecimentos no coração e está presente nas bodas de Caná e junto à cruz.</p></article>
+              <article class="card"><h3>“Faça-se em mim”</h3><span class="reference">Lucas 1, 26–38</span><p>Na Anunciação, Maria responde livremente ao chamado de Deus. A Igreja a contempla como discípula e exemplo de fé.</p></article>
+              <article class="card"><h3>Maria e a Igreja</h3><span class="reference">Catecismo 963–970</span><p>A tradição católica chama Maria de Mãe da Igreja e recorda que sua missão está sempre ligada a Jesus. A devoção mariana conduz ao Filho, não o substitui.</p></article>
+              <article class="card"><h3>O Magnificat</h3><span class="reference">Lucas 1, 46–55</span><p>O cântico de Maria louva a Deus e celebra sua atenção aos humildes e famintos. É uma oração de alegria e esperança.</p></article>
+            </div>
+            <h3 class="section-title">Santos: vidas que inspiram</h3>
+            <div class="cards">
+              <article class="card"><h3>São Francisco de Assis</h3><span class="reference">1181/82–1226</span><p>Conhecido pela simplicidade, pelo amor aos pobres e pelo cuidado com a criação. Sua vida inspirou a família franciscana.</p></article>
+              <article class="card"><h3>Santa Teresinha do Menino Jesus</h3><span class="reference">1873–1897</span><p>Carmelita francesa que escreveu sobre o “pequeno caminho”: buscar amar a Deus nas ações pequenas e cotidianas.</p></article>
+              <article class="card"><h3>São Oscar Romero</h3><span class="reference">1917–1980</span><p>Arcebispo de El Salvador, lembrado por defender os pobres e denunciar a violência. Foi assassinado enquanto celebrava a Missa.</p></article>
+              <article class="card"><h3>Santa Dulce dos Pobres</h3><span class="reference">1914–1992</span><p>Religiosa brasileira que dedicou a vida ao cuidado de pessoas pobres e doentes, especialmente na Bahia.</p></article>
+            </div>
+            <p class="note">A santidade não significa que alguém nunca tenha enfrentado limites ou dificuldades. Estas são notas introdutórias; para conhecer cada vida, vale procurar biografias confiáveis e documentos da Igreja.</p>
+            <p><a href="https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap3_683-1065_po.html" target="_blank" rel="noopener noreferrer">Catecismo da Igreja Católica no Vaticano ↗</a></p>
+            <h3 class="section-title">O que aprendi com os santos ✎</h3>
+            <p class="panel-lead" style="font-size:14px">Anote uma ideia, atitude ou ensinamento que você descobriu sobre um santo ou Nossa Senhora. Sua anotação também aparece na página inicial nesta visita.</p>
+            <p class="private-note"><strong>Privacidade:</strong> seus aprendizados ficam salvos localmente neste navegador e não são enviados para a internet.</p>
+            <form class="saint-form" id="saint-form">
+              <div><label for="saint-name">Sobre quem você aprendeu?</label><input id="saint-name" maxlength="80" required placeholder="Ex.: Santa Dulce dos Pobres"></div>
+              <div><label for="saint-learning">O que você aprendeu?</label><textarea id="saint-learning" maxlength="1000" required placeholder="Escreva com suas palavras..."></textarea></div>
+              <button type="submit">＋ Guardar meu aprendizado</button>
+            </form>
+            <div class="saint-notes" id="saint-notes"><p class="todo-empty">Seus aprendizados vão aparecer aqui.</p></div>
+          </div>
+        </section>
+        <section class="panel" id="home-panel" aria-labelledby="tab-home">
+          <div class="panel-inner">
+            <h2>Boas-vindas ao Cantinho ✿</h2>
+            <p class="panel-lead">Um mapa para explorar histórias, ensinamentos, livros e vozes que ajudam a pensar a fé. E aqui também aparecem os registros de texto que você adicionar à biblioteca.</p>
+            <div class="home-links">
+              <label class="home-link" for="tab-stories"><strong>📜 Histórias</strong><span>Passagens bíblicas e momentos da história da Igreja.</span></label>
+              <label class="home-link" for="tab-teachings"><strong>🕊️ Ensinamentos</strong><span>O que Jesus ensinou e os preceitos da Igreja.</span></label>
+              <label class="home-link" for="tab-books"><strong>📚 Leituras</strong><span>Sugestões para começar e descobrir aos poucos.</span></label>
+              <label class="home-link" for="tab-authors"><strong>✒️ Autores & citações</strong><span>Vozes da tradição e autores contemporâneos, com fontes.</span></label>
+              <label class="home-link" for="tab-library"><strong>🗂️ Minha biblioteca</strong><span>Adicione textos e arquivos para consultar nesta visita.</span></label>
+              <label class="home-link" for="tab-prayer"><strong>🙏 Minhas orações</strong><span>Registre suas orações e intenções neste momento.</span></label>
+              <label class="home-link" for="tab-saints"><strong>🌹 Nossa Senhora & santos</strong><span>Conheça um pouco e anote seus aprendizados.</span></label>
+            </div>
+            <h3 class="section-title">Dados & backup 💾</h3>
+            <p class="panel-lead" style="font-size:14px">A cópia automática fica neste navegador e aparelho. Baixe um backup .json para levar seus registros a outro navegador ou para guardá-los em segurança.</p>
+            <div class="todo-form" style="flex-wrap:wrap"><button type="button" id="export-backup">⬇ Baixar backup</button><button type="button" id="import-backup-button">⬆ Importar backup</button><input id="import-backup-file" type="file" accept="application/json,.json" hidden></div><p id="backup-status" role="status" aria-live="polite" class="note" style="margin-top:8px">Verificando armazenamento local…</p>
+            <h3 class="section-title">Minhas notas & to-do ✎</h3>
+            <p class="panel-lead" style="font-size:14px">Anote algo para fazer, estudar ou lembrar. Marque quando concluir.</p>
+            <form class="todo-form" id="todo-form"><label class="sr-only" for="todo-input">Nova nota ou tarefa</label><input id="todo-input" maxlength="180" required placeholder="Ex.: Ler Gênesis 1–3 esta semana"><button type="submit">＋ Adicionar</button></form>
+            <ul class="todo-list" id="todo-list" aria-live="polite"><li class="todo-empty">Suas notas e tarefas vão aparecer aqui.</li></ul>
+            <h3 class="section-title">O que você adicionou nesta visita</h3>
+            <p class="panel-lead" style="font-size:14px">As novas anotações de texto aparecem aqui e na sua biblioteca; anexos são temporários.</p>
+            <div class="home-additions" id="home-additions">
+              <article class="card"><span class="reference">Conhecimento</span><h3>Amar a Deus e ao próximo</h3><p>Jesus resume o coração da Lei no amor a Deus e ao próximo. (Mateus 22, 34–40)</p></article>
+              <article class="card"><span class="reference">Livro</span><h3>Evangelho segundo Marcos</h3><p>Uma leitura curta e direta para conhecer os encontros e ações de Jesus.</p></article>
+              <article class="card"><span class="reference">Citação</span><h3>Uma frase para guardar</h3><p>“Há sempre flores para quem quiser vê-las.” — Henri Matisse</p></article>
+            </div>
+          </div>
+        </section>
+        <section class="panel" id="stories-panel" aria-labelledby="tab-stories">
+          <div class="panel-inner">
+            <h2>Histórias que atravessam gerações 📜</h2><p class="panel-lead">Uma pequena porta de entrada para as narrativas da Bíblia e para alguns momentos da história da Igreja.</p>
+            <h3 class="section-title">Da Bíblia</h3>
+            <div class="cards">
+              <article class="card"><h3>O bom samaritano</h3><span class="reference">Lucas 10, 25–37</span><p>Jesus conta a história de alguém que atravessa fronteiras e cuida de uma pessoa ferida. A pergunta final convida a sermos próximos de quem precisa.</p></article>
+              <article class="card"><h3>O filho que volta para casa</h3><span class="reference">Lucas 15, 11–32</span><p>Uma parábola sobre afastamento, retorno e acolhimento. O pai corre ao encontro do filho, retratando a misericórdia que Jesus anuncia.</p></article>
+              <article class="card"><h3>O encontro de Zaqueu</h3><span class="reference">Lucas 19, 1–10</span><p>Jesus chama pelo nome um cobrador de impostos que subiu numa árvore para vê-lo. O encontro inspira Zaqueu a reparar injustiças e mudar de vida.</p></article>
+              <article class="card"><h3>Os discípulos de Emaús</h3><span class="reference">Lucas 24, 13–35</span><p>Dois discípulos caminham tristes; um viajante os escuta e parte o pão com eles. Só então reconhecem Jesus ressuscitado.</p></article>
+              <article class="card"><h3>O nascimento de Jesus</h3><span class="reference">Lucas 2, 1–20 · Mateus 2, 1–12</span><p>Os Evangelhos narram o nascimento de Jesus, a visita dos pastores e, em Mateus, a chegada dos magos. São relatos diferentes e complementares.</p></article>
+              <article class="card"><h3>Pentecostes</h3><span class="reference">Atos 2, 1–13</span><p>Os discípulos recebem o Espírito Santo e começam a anunciar a mensagem de Jesus a pessoas de muitos lugares. A tradição cristã celebra Pentecostes como nascimento missionário da Igreja.</p></article>
+            </div>
+            <h3 class="section-title">Do Antigo Testamento 🕯️</h3>
+            <p class="panel-lead">A Bíblia católica inclui livros reconhecidos pela tradição católica que não aparecem em todas as edições protestantes. As referências abaixo ajudam a explorar diferentes gêneros e momentos.</p>
+            <div class="cards">
+              <article class="card"><h3>A criação e os primeiros relatos</h3><span class="reference">Gênesis 1–3</span><p>Poemas e narrativas sobre Deus criador, a dignidade humana, a liberdade e a ruptura das relações. Leia como textos de fé, prestando atenção às imagens e ao gênero literário.</p></article>
+              <article class="card"><h3>Abraão e a promessa</h3><span class="reference">Gênesis 12; 15; 22</span><p>A jornada de Abraão começa com um chamado e uma promessa. Os capítulos mostram confiança, aliança e perguntas humanas ao longo do caminho.</p></article>
+              <article class="card"><h3>O Êxodo: libertação e aliança</h3><span class="reference">Êxodo 3; 12–15; 19–20</span><p>Moisés, a libertação da escravidão no Egito, a travessia do mar e a aliança no Sinai formam uma narrativa central da memória de Israel.</p></article>
+              <article class="card"><h3>Rute: lealdade e recomeço</h3><span class="reference">Livro de Rute</span><p>Um relato curto sobre luto, acolhimento, fidelidade e solidariedade entre Rute e Noemi. Pode ser lido em quatro capítulos.</p></article>
+              <article class="card"><h3>Jonas e a misericórdia</h3><span class="reference">Livro de Jonas</span><p>Uma narrativa breve e cheia de ironia sobre a relutância do profeta e a compaixão de Deus por uma cidade estrangeira.</p></article>
+              <article class="card"><h3>Tobias e a providência</h3><span class="reference">Livro de Tobias</span><p>Um conto de viagem, família, oração e cuidado. Tobias é um dos livros deuterocanônicos presentes na Bíblia católica.</p></article>
+              <article class="card"><h3>Salmos: oração em muitas vozes</h3><span class="reference">Salmos 23; 27; 51; 139</span><p>Poemas de confiança, louvor, arrependimento e busca de Deus. Podem ser lidos aos poucos e usados como oração.</p></article>
+              <article class="card"><h3>Sabedoria para a vida</h3><span class="reference">Provérbios 3; Sabedoria 3; Sirácida 2</span><p>Textos sapienciais que refletem sobre escolhas, amizade, humildade e perseverança. Eclesiástico também é chamado Sirácida.</p></article>
+            </div>
+            <h3 class="section-title">Alguns capítulos da história da Igreja</h3>
+            <div class="cards">
+              <article class="card"><h3>Comunidades cristãs antigas</h3><span class="reference">Séculos I–III</span><p>As primeiras comunidades se reuniam para a oração, a partilha e a fração do pão. Em vários períodos, cristãos foram perseguidos; muitos testemunharam a fé, inclusive até a morte.</p></article>
+              <article class="card"><h3>Uma Igreja em concílio</h3><span class="reference">Niceia · ano 325</span><p>Bispos de diferentes regiões se reuniram no Concílio de Niceia para tratar de questões centrais da fé. O Credo Niceno-Constantinopolitano, rezado por muitos cristãos, tem raízes nessa história.</p></article>
+              <article class="card"><h3>Francisco de Assis</h3><span class="reference">c. 1181–1226</span><p>Francisco deixou uma vida confortável e escolheu a pobreza, a fraternidade e o cuidado com a criação. Seu exemplo inspirou a família franciscana.</p></article>
+              <article class="card"><h3>Uma Igreja que aprende e se renova</h3><span class="reference">Concílio Vaticano II · 1962–1965</span><p>O concílio refletiu sobre a vida da Igreja no mundo contemporâneo, a liturgia, a vocação de todo o povo de Deus e o diálogo com outras tradições cristãs e religiões.</p></article>
+            </div>
+            <p class="note">As histórias bíblicas acima são resumos; para ler o texto integral, procure as referências em uma Bíblia católica. Datas e descrições históricas são introduções breves, não substituem um estudo aprofundado.</p>
+          </div>
+        </section>
+        <section class="panel" id="teachings-panel" aria-labelledby="tab-teachings">
+          <div class="panel-inner">
+            <h2>Ensinamentos para viver a fé 🕊️</h2><p class="panel-lead">O centro é o amor a Deus e ao próximo. Aqui estão alguns pontos de partida, com referências para aprofundar.</p>
+            <h3 class="section-title">O que Jesus ensinou</h3>
+            <div class="teach-list">
+              <article class="teach"><h3>Amar a Deus e ao próximo</h3><p>Jesus reúne esses dois mandamentos como o coração da Lei: amar a Deus com todo o ser e amar o próximo como a si mesmo.</p><span class="reference">Mateus 22, 34–40 · Catecismo 2055</span></article>
+              <article class="teach"><h3>Um mandamento novo: amar como Ele amou</h3><p>Na Última Ceia, Jesus pede que seus discípulos se amem uns aos outros como Ele os amou. O amor cristão se traduz em serviço concreto.</p><span class="reference">João 13, 1–17.34–35</span></article>
+              <article class="teach"><h3>As bem-aventuranças</h3><p>Jesus chama felizes os pobres em espírito, os misericordiosos, os que promovem a paz e os que têm fome e sede de justiça, entre outros.</p><span class="reference">Mateus 5, 1–12 · Catecismo 1716–1724</span></article>
+              <article class="teach"><h3>Perdoar e reconciliar</h3><p>Jesus ensina a rezar pelo perdão e a oferecê-lo. Perdoar não significa chamar o mal de bem; pode caminhar junto com buscar proteção e justiça.</p><span class="reference">Mateus 6, 12–15 · Mateus 18, 21–22</span></article>
+              <article class="teach"><h3>Cuidar de quem precisa</h3><p>Na parábola do juízo final, Jesus identifica-se com quem tem fome, sede, está doente, é estrangeiro ou está preso. A fé se expressa também em obras de misericórdia.</p><span class="reference">Mateus 25, 31–46 · Catecismo 2447</span></article>
+            </div>
+            <h3 class="section-title">Os cinco preceitos da Igreja</h3>
+            <p class="panel-lead">O Catecismo apresenta estes preceitos como orientações básicas para a vida católica. A forma prática de alguns deles segue normas da Igreja e pode variar conforme o lugar.</p>
+            <div class="teach-list">
+              <article class="teach"><h3>1. Participar da Missa aos domingos e festas de guarda</h3><p>Também santificar esses dias, reservando tempo para Deus, a família, o descanso e o cuidado com quem precisa.</p><span class="reference">Catecismo 2042</span></article>
+              <article class="teach"><h3>2. Confessar-se ao menos uma vez por ano</h3><p>Especialmente quando há consciência de pecado grave; a reconciliação é um sacramento de conversão e misericórdia.</p><span class="reference">Catecismo 2042 · 1457</span></article>
+              <article class="teach"><h3>3. Receber a Eucaristia ao menos pela Páscoa</h3><p>É o mínimo indicado pela Igreja; a Eucaristia é fonte e ápice da vida cristã.</p><span class="reference">Catecismo 2042 · 1324</span></article>
+              <article class="teach"><h3>4. Guardar os dias de jejum e abstinência</h3><p>Praticar penitência nos dias determinados pela Igreja. As orientações concretas podem depender das normas da conferência episcopal local.</p><span class="reference">Catecismo 2043</span></article>
+              <article class="teach"><h3>5. Ajudar nas necessidades da Igreja</h3><p>Contribuir, conforme as possibilidades, para que a comunidade tenha o necessário para o culto, a missão e o serviço aos mais necessitados.</p><span class="reference">Catecismo 2043</span></article>
+            </div>
+            <p class="note">Os preceitos da Igreja não substituem os Dez Mandamentos nem resumem tudo o que Jesus ensinou. Para o texto completo e uma explicação oficial, consulte o <a href="https://www.vatican.va/archive/ENG0015/__P7A.HTM" target="_blank" rel="noopener noreferrer">Catecismo da Igreja Católica, §§ 2041–2043</a> e os Evangelhos.</p>
+          </div>
+        </section>
+        <section class="panel" id="books-panel" aria-labelledby="tab-books">
+          <div class="panel-inner">
+            <h2>Uma estante para começar 📚</h2><p class="panel-lead">Sugestões em passos leves: comece por trechos curtos, leia sem pressa e anote o que despertou curiosidade.</p>
+            <div class="cards">
+              <article class="card book"><div class="book-icon" aria-hidden="true">✝</div><div><span class="difficulty">Leitura direta · texto bíblico</span><h3>Evangelho segundo Marcos</h3><p>O mais curto dos quatro Evangelhos. A narrativa é ágil e acompanha as ações e encontros de Jesus. Experimente um capítulo por dia.</p><span class="reference">Bíblia · Novo Testamento</span></div></article>
+              <article class="card book"><div class="book-icon" aria-hidden="true">♡</div><div><span class="difficulty">Leitura em episódios · texto bíblico</span><h3>Evangelho segundo Lucas</h3><p>Uma boa escolha para conhecer parábolas como o bom samaritano e o filho que volta para casa. Os episódios podem ser lidos separadamente.</p><span class="reference">Bíblia · Novo Testamento</span></div></article>
+              <article class="card book"><div class="book-icon" aria-hidden="true">☼</div><div><span class="difficulty">Introdução · linguagem acessível</span><h3>Youcat — Catecismo Jovem da Igreja Católica</h3><p>Organizado em perguntas e respostas, apresenta temas da fé católica de forma resumida. É um guia de consulta; quando surgir dúvida, confira as referências ao Catecismo completo.</p><span class="reference">Catecismo em formato de perguntas e respostas</span></div></article>
+              <article class="card book"><div class="book-icon" aria-hidden="true">✿</div><div><span class="difficulty">Narrativa breve · literatura cristã</span><h3>O Peregrino, de John Bunyan</h3><p>Uma alegoria clássica da jornada espiritual, escrita como aventura. É uma obra protestante, não um livro católico; vale ler conhecendo seu contexto e comparando ideias com a própria tradição.</p><span class="reference">Literatura alegórica · século XVII</span></div></article>
+              <article class="card book"><div class="book-icon" aria-hidden="true">🦁</div><div><span class="difficulty">Fantasia · aventura e símbolos</span><h3>As Crônicas de Nárnia, de C. S. Lewis</h3><p>Uma série de fantasia que conversa com temas cristãos. Aslan pode lembrar Cristo em alguns aspectos, mas Nárnia é literatura, não catecismo; Lewis era anglicano, não católico.</p><span class="reference">Comece por O leão, a feiticeira e o guarda-roupa</span></div></article>
+              <article class="card book"><div class="book-icon" aria-hidden="true">⌂</div><div><span class="difficulty">Para consultar aos poucos</span><h3>Catecismo da Igreja Católica</h3><p>É uma obra extensa, então não precisa ser lida de ponta a ponta no começo. Use o índice para procurar um tema e siga as referências bíblicas indicadas.</p><span class="reference">Edição oficial disponível no Vaticano</span></div></article>
+            </div>
+            <h3 class="section-title">Um caminho simples pelo Antigo Testamento 🕯️</h3>
+            <div class="cards">
+              <article class="card"><h3>1. Comece por histórias curtas</h3><span class="reference">Gênesis 1–3 · Rute · Jonas</span><p>Leia pequenas porções e observe o que cada narrativa revela sobre criação, escolhas, acolhimento e misericórdia.</p></article>
+              <article class="card"><h3>2. Conheça a história do Êxodo</h3><span class="reference">Êxodo 3; 12–15; 19–20</span><p>Depois, acompanhe o chamado de Moisés, a libertação e a aliança. Não é preciso ler tudo de uma vez.</p></article>
+              <article class="card"><h3>3. Reze com os Salmos</h3><span class="reference">Salmos 23; 27; 51; 139</span><p>Escolha um salmo por dia. Leia devagar e note as emoções e imagens que aparecem.</p></article>
+              <article class="card"><h3>4. Explore outros livros aos poucos</h3><span class="reference">Tobias · Sabedoria · Sirácida</span><p>Esses livros deuterocanônicos fazem parte da Bíblia católica. Uma Bíblia católica com introduções e notas ajuda a entender o contexto.</p></article>
+            </div>
+            <p class="note">Edições e traduções variam. Para a Bíblia, procure uma edição católica com os livros deuterocanônicos. Nárnia e outras obras de ficção podem abrir conversas sobre fé, mas não substituem a Bíblia nem o ensinamento oficial da Igreja.</p>
+            <p><a href="https://www.vatican.va/archive/catechism_po/index_new/prima-pagina-cic_po.html" target="_blank" rel="noopener noreferrer">Consultar o Catecismo em português no site do Vaticano ↗</a></p>
+          </div>
+        </section>
+        <section class="panel" id="authors-panel" aria-labelledby="tab-authors">
+          <div class="panel-inner">
+            <h2>Vozes da tradição e de hoje ✒️</h2>
+            <p class="panel-lead">Citações curtinhas para refletir. As traduções podem variar entre edições; sempre que possível, deixei a obra ou o documento como referência para você conferir o contexto.</p>
+            <h3 class="author-heading">Da tradição cristã</h3>
+            <div class="cards">
+              <article class="card quote"><span class="author-label">Padre da Igreja · séc. IV–V</span><blockquote>“Fizeste-nos para ti, e inquieto está o nosso coração enquanto não repousa em ti.”</blockquote><cite>Santo Agostinho · tradução livre</cite><span class="reference">Confissões, I, 1</span><p><a href="https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html" target="_blank" rel="noopener noreferrer">Referência no Compêndio do Catecismo ↗</a></p></article>
+              <article class="card quote"><span class="author-label">Mística e doutora da Igreja · séc. XVI</span><blockquote>“Só Deus basta.”</blockquote><cite>Santa Teresa de Ávila</cite><span class="reference">Poema “Nada te perturbe”</span><p>Verso de uma oração-poema tradicionalmente atribuída a Teresa; compare traduções em edições de suas obras.</p></article>
+              <article class="card quote"><span class="author-label">Teólogo e doutor da Igreja · séc. XIII</span><blockquote>“A graça não destrói a natureza, mas a aperfeiçoa.”</blockquote><cite>Santo Tomás de Aquino · tradução livre</cite><span class="reference">Suma Teológica, I, q. 1, a. 8, ad 2</span><p>Uma síntese muito citada de sua reflexão sobre a relação entre a ação de Deus e a natureza humana.</p></article>
+            </div>
+            <h3 class="author-heading">Autores recentes e atuais</h3>
+            <div class="cards">
+              <article class="card quote"><span class="author-label">Papa atual · documento de 2025</span><blockquote>“Nos pobres, Ele ainda tem algo a dizer-nos.”</blockquote><cite>Papa Leão XIV</cite><span class="reference">Dilexi te, § 5</span><p><a href="https://www.vatican.va/content/leo-xiv/pt/apost_exhortations/documents/20251004-dilexi-te.html" target="_blank" rel="noopener noreferrer">Ler a exortação no site do Vaticano ↗</a></p></article>
+              <article class="card quote"><span class="author-label">Papa e autor · séc. XXI</span><blockquote>“Prefiro uma Igreja acidentada, ferida e enlameada por ter saído pelas estradas, a uma Igreja enferma pelo fechamento e a comodidade de se agarrar às próprias seguranças.”</blockquote><cite>Papa Francisco</cite><span class="reference">Evangelii gaudium, § 49</span><p><a href="https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20131124_evangelii-gaudium.html" target="_blank" rel="noopener noreferrer">Ler a exortação no site do Vaticano ↗</a></p></article>
+            </div>
+            <p class="note">Citações são trechos breves para estudo e reflexão, não substituem a leitura das obras completas. Agostinho, Teresa e Tomás são autores da tradição católica; Leão XIV é o papa atual. Francisco foi papa de 2013 a 2025.</p>
+          </div>
+        </section>
+        <section class="panel" id="library-panel" aria-labelledby="tab-library">
+          <div class="panel-inner">
+            <h2>Minha biblioteca ✿</h2>
+            <p class="panel-lead">Guarde livros, conhecimentos, ideias, citações e notas. Os textos ficam salvos neste navegador; anexos ficam disponíveis apenas enquanto a página estiver aberta.</p>
+            <p class="note">Os registros de texto são salvos no navegador deste aparelho. Anexos não são armazenados no backup e precisam ser selecionados novamente após fechar a página. Nada é enviado ao site.</p>
+            <form class="library-form" id="library-form">
+              <div><label for="entry-title">Título</label><input id="entry-title" maxlength="80" required placeholder="Ex.: Uma passagem que me marcou"></div>
+              <div><label for="entry-kind">Tipo de registro</label><select id="entry-kind"><option>Conhecimento</option><option>Livro</option><option>Ideia</option><option>Citação</option><option>Nota</option><option>Passagem bíblica</option></select></div>
+              <div><label for="entry-text">O que quer guardar?</label><textarea id="entry-text" maxlength="1200" required placeholder="Escreva seu resumo, anotação ou referência..."></textarea></div>
+              <button type="submit">＋ Adicionar à biblioteca</button>
+              <div><label for="entry-files">Anexar PDF ou outros arquivos</label><input id="entry-files" type="file" multiple accept=".pdf,.txt,.doc,.docx,.epub,application/pdf,text/plain,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="panel-lead" style="font-size:13px;margin:5px 0 10px">Escolha arquivos no seu dispositivo. Eles não são enviados e precisam ser selecionados novamente a cada visita.</p><button type="button" id="add-files">＋ Adicionar arquivo(s)</button><p id="file-status" role="status" aria-live="polite" style="margin:7px 0 0;font-size:13px;color:#786c71"></p></div>
+            </form>
+            <h3 class="section-title">Seus registros nesta visita</h3>
+            <div class="cards" id="library-entries">
+              <article class="card library-item"><span class="reference">Conhecimento</span><h3>Amar a Deus e ao próximo</h3><p>Jesus resume o coração da Lei no amor a Deus e ao próximo. (Mateus 22, 34–40)</p></article>
+              <article class="card library-item"><span class="reference">Livro</span><h3>Evangelho segundo Marcos</h3><p>Uma leitura curta e direta para conhecer os encontros e ações de Jesus.</p></article>
+              <article class="card library-item"><span class="reference">Citação</span><h3>Uma frase para guardar</h3><p>“Há sempre flores para quem quiser vê-las.” — Henri Matisse</p></article>
+            </div>
+            <noscript><p class="note">Para adicionar registros nesta visita, abra o site com JavaScript ativado. O conteúdo de exemplo continua disponível sem JavaScript.</p></noscript>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer class="footer">Versão local · seus dados ficam no navegador deste aparelho · ✿</footer>
+  </main>
+  <script>
+    (function () {
+      const form = document.getElementById('library-form');
+      const entries = document.getElementById('library-entries');
+      const homeAdditions = document.getElementById('home-additions');
+      if (!form || !entries || !homeAdditions) return;
+      const fileUrls = new Map();
+      function mirrorToHome(card, id) {
+        card.dataset.entryId = id;
+        const mirror = card.cloneNode(true);
+        mirror.dataset.entryId = id;
+        const button = mirror.querySelector('[data-remove-entry]');
+        if (button) button.dataset.removeEntry = id;
+        homeAdditions.prepend(mirror);
+      }
+      function removeEntry(id) {
+        if (fileUrls.has(id)) {
+          URL.revokeObjectURL(fileUrls.get(id));
+          fileUrls.delete(id);
+        }
+        document.querySelectorAll('[data-entry-id]').forEach(function (item) {
+          if (item.dataset.entryId === id) item.remove();
+        });
+      }
+      function handleRemoval(event) {
+        const button = event.target.closest('[data-remove-entry]');
+        if (!button) return;
+        event.preventDefault();
+        removeEntry(button.dataset.removeEntry);
+      }
+      entries.addEventListener('click', handleRemoval);
+      homeAdditions.addEventListener('click', handleRemoval);
+
+      const todoForm = document.getElementById('todo-form');
+      const todoInput = document.getElementById('todo-input');
+      const todoList = document.getElementById('todo-list');
+      todoForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const text = todoInput.value.trim();
+        if (!text) return;
+        const empty = todoList.querySelector('.todo-empty');
+        if (empty) empty.remove();
+        const item = document.createElement('li');
+        item.className = 'todo-item';
+        item.dataset.todoId = 'todo-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.setAttribute('aria-label', 'Marcar como concluída: ' + text);
+        const label = document.createElement('span');
+        label.className = 'todo-text';
+        label.textContent = text;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'todo-remove';
+        remove.textContent = 'Remover';
+        remove.setAttribute('aria-label', 'Remover tarefa: ' + text);
+        item.append(checkbox, label, remove);
+        todoList.prepend(item);
+        todoInput.value = '';
+        todoInput.focus();
+      });
+      todoList.addEventListener('change', function (event) {
+        if (event.target.matches('input[type="checkbox"]')) event.target.closest('.todo-item').classList.toggle('done', event.target.checked);
+      });
+      todoList.addEventListener('click', function (event) {
+        const remove = event.target.closest('.todo-remove');
+        if (!remove) return;
+        remove.closest('.todo-item').remove();
+        if (!todoList.querySelector('.todo-item')) {
+          const empty = document.createElement('li');
+          empty.className = 'todo-empty';
+          empty.textContent = 'Suas notas e tarefas vão aparecer aqui.';
+          todoList.append(empty);
+        }
+      });
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const titleField = document.getElementById('entry-title');
+        const kindField = document.getElementById('entry-kind');
+        const textField = document.getElementById('entry-text');
+        const title = titleField.value.trim();
+        const kind = kindField.value;
+        const text = textField.value.trim();
+        if (!title || !text) return;
+
+        const card = document.createElement('article');
+        card.className = 'card library-item';
+        const tag = document.createElement('span');
+        tag.className = 'reference';
+        tag.textContent = kind;
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Remover desta visita';
+        remove.setAttribute('aria-label', 'Remover ' + title + ' desta visita');
+        const id = 'entry-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+        remove.dataset.removeEntry = id;
+        card.append(tag, heading, paragraph, remove);
+        entries.prepend(card);
+        mirrorToHome(card, id);
+        form.reset();
+        titleField.focus();
+      });
+
+      const fileInput = document.getElementById('entry-files');
+      const addFilesButton = document.getElementById('add-files');
+      const fileStatus = document.getElementById('file-status');
+      addFilesButton.addEventListener('click', function () {
+        const selected = Array.from(fileInput.files || []);
+        if (!selected.length) {
+          fileStatus.textContent = 'Escolha pelo menos um arquivo primeiro.';
+          return;
+        }
+        let added = 0;
+        selected.forEach(function (file) {
+          if (file.size > 20 * 1024 * 1024) {
+            fileStatus.textContent = 'Arquivo acima de 20 MB ignorado: ' + file.name;
+            return;
+          }
+          const card = document.createElement('article');
+          card.className = 'card library-item';
+          const tag = document.createElement('span');
+          tag.className = 'reference';
+          tag.textContent = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf') ? 'PDF' : 'Arquivo';
+          const heading = document.createElement('h3');
+          heading.textContent = file.name;
+          const info = document.createElement('p');
+          const size = file.size < 1024 * 1024 ? Math.max(1, Math.round(file.size / 1024)) + ' KB' : (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+          info.textContent = size + ' · disponível até fechar esta página; não incluído no backup';
+          const openLink = document.createElement('a');
+          const objectUrl = URL.createObjectURL(file);
+          openLink.href = objectUrl;
+          openLink.target = '_blank';
+          openLink.rel = 'noopener noreferrer';
+          openLink.textContent = 'Abrir arquivo';
+          openLink.style.display = 'inline-block';
+          openLink.style.marginTop = '10px';
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.textContent = 'Remover desta visita';
+          const id = 'file-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+          remove.dataset.removeEntry = id;
+          fileUrls.set(id, objectUrl);
+          card.append(tag, heading, info, openLink, document.createElement('br'), remove);
+          entries.prepend(card);
+          mirrorToHome(card, id);
+          added += 1;
+        });
+        if (added) fileStatus.textContent = added + (added === 1 ? ' arquivo adicionado nesta visita.' : ' arquivos adicionados nesta visita.');
+        fileInput.value = '';
+      });
+
+      const prayerForm = document.getElementById('prayer-form');
+      const prayerList = document.getElementById('prayer-list');
+      prayerForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const textField = document.getElementById('prayer-text');
+        const dateField = document.getElementById('prayer-date');
+        const text = textField.value.trim();
+        if (!text) return;
+        const placeholder = prayerList.querySelector('.todo-empty');
+        if (placeholder) placeholder.remove();
+        const card = document.createElement('article');
+        card.className = 'card prayer-entry';
+        const heading = document.createElement('h3');
+        heading.textContent = 'Minha oração';
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        const time = document.createElement('time');
+        if (dateField.value) time.dateTime = dateField.value;
+        time.textContent = dateField.value ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(new Date(dateField.value + 'T12:00:00')) : 'Hoje';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'todo-remove';
+        remove.textContent = 'Remover';
+        remove.setAttribute('aria-label', 'Remover esta oração');
+        remove.addEventListener('click', function () {
+          card.remove();
+          if (!prayerList.querySelector('.prayer-entry')) {
+            const empty = document.createElement('article');
+            empty.className = 'card todo-empty';
+            const emptyTitle = document.createElement('h3');
+            emptyTitle.textContent = 'Seu espaço de oração';
+            const emptyText = document.createElement('p');
+            emptyText.textContent = 'Quando registrar uma oração, ela aparecerá aqui enquanto esta página estiver aberta.';
+            empty.append(emptyTitle, emptyText);
+            prayerList.append(empty);
+          }
+        });
+        card.append(heading, paragraph, time, remove);
+        prayerList.prepend(card);
+        textField.value = '';
+        textField.focus();
+      });
+
+      const saintForm = document.getElementById('saint-form');
+      const saintNotes = document.getElementById('saint-notes');
+      saintNotes.addEventListener('click', handleRemoval);
+      saintForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const saintNameField = document.getElementById('saint-name');
+        const learningField = document.getElementById('saint-learning');
+        const saintName = saintNameField.value.trim();
+        const learning = learningField.value.trim();
+        if (!saintName || !learning) return;
+        const placeholder = saintNotes.querySelector('.todo-empty');
+        if (placeholder) placeholder.remove();
+        const card = document.createElement('article');
+        card.className = 'card saint-note-card';
+        const heading = document.createElement('h3');
+        heading.textContent = saintName;
+        const paragraph = document.createElement('p');
+        paragraph.textContent = learning;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'todo-remove';
+        remove.textContent = 'Remover';
+        const id = 'saint-note-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+        remove.dataset.removeEntry = id;
+        card.append(heading, paragraph, remove);
+        saintNotes.prepend(card);
+        mirrorToHome(card, id);
+        saintForm.reset();
+        saintNameField.focus();
+      });
+
+      const STORE_KEY = 'cantinhoCatolicoBackup_v1';
+      const backupStatus = document.getElementById('backup-status');
+      const safeText = function (el, selector) { const node = el.querySelector(selector); return node ? node.textContent.trim() : ''; };
+      function readState() {
+        const prayers = Array.from(prayerList.querySelectorAll('.prayer-entry:not(.todo-empty)')).map(function (card) {
+          const time = card.querySelector('time'); return { text: safeText(card, 'p'), date: time ? (time.dateTime || '') : '' };
+        });
+        const learnings = Array.from(saintNotes.querySelectorAll('.saint-note-card')).map(function (card) { return { name: safeText(card, 'h3'), text: safeText(card, 'p') }; });
+        const tasks = Array.from(todoList.querySelectorAll('.todo-item')).map(function (item) { return { text: safeText(item, '.todo-text'), done: !!item.querySelector('input[type=checkbox]')?.checked }; });
+        const library = Array.from(entries.querySelectorAll('[data-entry-id]')).filter(function (card) { return !card.querySelector('a[href]'); }).map(function (card) { return { kind: safeText(card, '.reference'), title: safeText(card, 'h3'), text: safeText(card, 'p') }; });
+        return { app: 'Cantinho Católico', version: 1, savedAt: new Date().toISOString(), prayers: prayers, learnings: learnings, tasks: tasks, library: library };
+      }
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(readState())); backupStatus.textContent = 'Salvo automaticamente neste navegador e aparelho. Nada foi enviado para a internet.'; }
+        catch (error) { backupStatus.textContent = 'Não consegui salvar neste navegador. Baixe um backup .json para não perder suas anotações.'; }
+      }
+      function clearUserState() {
+        Array.from(document.querySelectorAll('[data-entry-id]')).forEach(function (card) { if (card.dataset.entryId) removeEntry(card.dataset.entryId); });
+        prayerList.querySelectorAll('.prayer-entry').forEach(function (card) { card.remove(); });
+        todoList.querySelectorAll('.todo-item').forEach(function (item) { item.remove(); });
+        if (!todoList.querySelector('.todo-item')) { const empty = document.createElement('li'); empty.className = 'todo-empty'; empty.textContent = 'Suas notas e tarefas vão aparecer aqui.'; todoList.append(empty); }
+      }
+      function restoreState(data) {
+        if (!data || data.app !== 'Cantinho Católico' || data.version !== 1 || !Array.isArray(data.prayers) || !Array.isArray(data.learnings) || !Array.isArray(data.tasks) || !Array.isArray(data.library)) throw new Error('Arquivo de backup inválido ou incompatível.');
+        clearUserState();
+        data.library.forEach(function (entry) { document.getElementById('entry-title').value = String(entry.title || '').slice(0, 80); document.getElementById('entry-kind').value = entry.kind || 'Nota'; document.getElementById('entry-text').value = String(entry.text || '').slice(0, 1200); form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
+        data.prayers.forEach(function (entry) { document.getElementById('prayer-text').value = String(entry.text || '').slice(0, 1200); document.getElementById('prayer-date').value = entry.date || ''; prayerForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
+        data.learnings.forEach(function (entry) { document.getElementById('saint-name').value = String(entry.name || '').slice(0, 80); document.getElementById('saint-learning').value = String(entry.text || '').slice(0, 1000); saintForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
+        data.tasks.forEach(function (entry) { todoInput.value = String(entry.text || '').slice(0, 180); todoForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); const item = todoList.querySelector('.todo-item'); if (item && entry.done) { const box = item.querySelector('input[type=checkbox]'); box.checked = true; item.classList.add('done'); } });
+        saveState();
+      }
+      document.getElementById('export-backup').addEventListener('click', function () {
+        const data = readState(); const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'cantinho-catolico-backup-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(link); link.click(); link.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); backupStatus.textContent = 'Backup baixado. Guarde o arquivo .json em um lugar seguro.';
+      });
+      const importButton = document.getElementById('import-backup-button'); const importFile = document.getElementById('import-backup-file');
+      importButton.addEventListener('click', function () { importFile.click(); });
+      importFile.addEventListener('change', function () {
+        const file = importFile.files && importFile.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () { try { const data = JSON.parse(String(reader.result)); if (!window.confirm('Importar este backup vai substituir as anotações atuais deste navegador. Quer continuar?')) { backupStatus.textContent = 'Importação cancelada; os dados atuais foram mantidos.'; return; } restoreState(data); backupStatus.textContent = 'Backup importado e salvo neste navegador.'; } catch (error) { backupStatus.textContent = error.message || 'Não foi possível ler esse backup.'; } finally { importFile.value = ''; } };
+        reader.onerror = function () { backupStatus.textContent = 'Não consegui ler o arquivo selecionado.'; importFile.value = ''; }; reader.readAsText(file);
+      });
+      try {
+        const existing = localStorage.getItem(STORE_KEY);
+        if (existing) restoreState(JSON.parse(existing));
+        else saveState();
+      } catch (error) { backupStatus.textContent = 'O armazenamento local não está disponível; use Baixar backup para guardar uma cópia.'; }
+      document.addEventListener('submit', function () { setTimeout(saveState, 0); }, true);
+      document.addEventListener('change', function (event) { if (event.target.closest('#todo-list')) setTimeout(saveState, 0); });
+      document.addEventListener('click', function (event) { if (event.target.closest('#todo-list,#library-entries,#home-additions,#prayer-list,#saint-notes')) setTimeout(saveState, 0); });
+      const saver = new MutationObserver(function () { setTimeout(saveState, 0); });
+      [todoList, entries, homeAdditions, prayerList, saintNotes].forEach(function (node) { saver.observe(node, { childList: true, subtree: true }); });
+
+    }());
+  </script>
+</body>
+</html>
